@@ -1,1 +1,1 @@
-# URL-checker-go
+a Go CLI application that checks the availability of multiple URLs, measures response times, and generates a report.
