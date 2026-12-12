@@ -1,0 +1,5 @@
+https://google.com
+https://github.com
+https://golang.org
+https://example.com
+https://WrongDomainForExample12131415.com
