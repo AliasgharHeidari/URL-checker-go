@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"cmd/main.go/services"
 	"fmt"
 	"os"
 )
@@ -22,7 +23,9 @@ func main() {
 	for scanner.Scan() {
 		url := scanner.Text()
 		counter++
-		fmt.Println(url)
+		fmt.Println("Attempt", counter, ":")
+		services.GetUrl(url)
+		fmt.Println("-------------")
 	}
 	fmt.Println("===================")
 	fmt.Println("Total URLs found:", counter)
