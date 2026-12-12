@@ -1,0 +1,6 @@
+https://
+https://github.com
+htps://golang.org
+https://WrongDomainForExample12131415.com
+http://example.com
+http://[::1
