@@ -11,22 +11,41 @@ var client = &http.Client{
 	Timeout: 10 * time.Second,
 }
 
-func GetUrl(url string) {
-	err := ValidateUrl(url)
+type Result struct {
+	URL        string
+	StatusCode int
+	Duration   time.Duration
+	Err        error
+	InvalidURL bool
+}
+
+func GetUrl(url string) Result {
 	start := time.Now()
+
+	err := ValidateUrl(url)
+	if err != nil {
+		return Result{
+			URL:        url,
+			Duration:   time.Since(start),
+			Err:        err,
+			InvalidURL: true,
+		}
+	}
 
 	resp, err := client.Get(url)
 	if err != nil {
 		fmt.Println("Request failed:", err)
-		return
+		return Result{}
 	}
 	defer resp.Body.Close()
 
-	ping := time.Since(start)
-
-	fmt.Println("URL:", url)
-	fmt.Println("Status:", resp.StatusCode)
-	fmt.Println("ping:", ping.Milliseconds(), "ms")
+	return Result{
+		URL:        url,
+		StatusCode: resp.StatusCode,
+		Duration:   time.Since(start),
+		Err:        nil,
+		InvalidURL: false,
+	}
 
 }
 
